@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  font-family: "Bebas Neue", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollable container is tall enough for horizontal track */
+.scroll-section {
+  height: 500vh; /* adjust based on total panels */
+}
+
+/* Sticky viewport */
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.fixed-top {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 90px;
+  width: 100%;
+  background-color: #38a336;
+  z-index: 100000;
+  word-spacing: 5px;
+}
+
+/* Horizontal track using flex */
+.track {
+  display: flex;
+  height: 100%;
+  width: max-content; /* width determined by panels */
+  transform: translateX(0); /* start at 0 */
+  position: relative;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 100vh;
+  background-color: #38a336;
+}
+
+.fixed-top__text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: #24292b;
+  font-size: 23px;
+}
+
+/* Each panel */
+.panel {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+}
+
+.logo {
+  font-size: 40px;
+  display: flex;
+  font-weight: bold;
+  color: #24292b;
+  margin-left: 20px;
+  margin-top: -70px;
+}
+
+.static-noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* lets you still scroll / click content */
+  z-index: 9999; /* small repeating noise texture */
+  background-size: cover;
+  opacity: 0.08; /* subtle effect */
+  animation: flicker 0.15s infinite;
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
